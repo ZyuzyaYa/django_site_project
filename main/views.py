@@ -11,6 +11,7 @@ def player_detail(request, pk):
     best_map_name = best_map_obj.name if best_map_obj else 'oaoa'
 
     context = {
+        'faceit_url': profile.faceit_url,
         'nickname': profile.nickname,
         'lvl_faceit': profile.lvl_faceit,
         'elo': profile.elo_points,

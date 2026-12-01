@@ -1,5 +1,5 @@
 from django.contrib import admin
-from functools import partial
+from functools import partial, partialmethod
 from .models import MapStats, PlayerProfile
 
 # Register your models here.
@@ -19,7 +19,7 @@ class MapStatsInline(admin.TabularInline):
         formset = super().get_formset(request, obj, **kwargs)
 
         if obj is None:
-            formset.__init__ = partial(formset.__init__, initial=initial)
+            formset.__init__ = partialmethod(formset.__init__, initial=initial)
         return formset
 
 
